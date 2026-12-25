@@ -35,4 +35,20 @@ test('on a phone the side panel opens below the email', async ({ page }) => {
   await frame.getByText('This is a button').click();
   await expect(frame.getByRole('tab', { name: 'Inspect' })).toHaveAttribute('aria-selected', 'true');
   await expect(frame.getByText('This is a button')).toBeInViewport();
+
+  // The same when the panel is closed and opened again with its button.
+  await frame.locator('button:has([data-testid=LastPageOutlinedIcon])').click();
+  await expect(frame.getByRole('tab', { name: 'Inspect' })).toBeHidden();
+  await frame.getByRole('heading').first().scrollIntoViewIfNeeded();
+  await frame.locator('button:has([data-testid=AppRegistrationOutlinedIcon])').click();
+  await expect(frame.getByText('This is a button')).toBeInViewport({ ratio: 1 });
+});
+
+// Static files are cached for a year, so an unversioned address would keep serving the old builder.
+test('the email builder script address changes with each release', async ({ page }) => {
+  const frame = await openBuilder(page);
+  const src = await frame.locator('script[src]').getAttribute('src');
+  const version = await page.locator('link[href*="courier.css"]').evaluate((el) => new URL(el.href).search);
+  expect(version).toMatch(/^\?v=.+/);
+  expect(new URL(src).search).toBe(version);
 });

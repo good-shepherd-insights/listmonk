@@ -68,7 +68,8 @@ async function fillBody(page, format, text) {
       text: { type: 'Text', data: { props: { text: 'Write your message' }, style: {} } },
     });
     const frame = page.frameLocator('#visual-editor');
-    await frame.getByText('Write your message', { exact: true }).click();
+    // Away from the middle, where the "+" button fades in under the pointer.
+    await frame.getByText('Write your message', { exact: true }).click({ position: { x: 20, y: 10 } });
     await frame.getByRole('textbox', { name: 'Content', exact: true }).fill(text);
     await expect(frame.locator('td').getByText(text, { exact: true })).toBeVisible();
   } else if (format === 'richtext') {

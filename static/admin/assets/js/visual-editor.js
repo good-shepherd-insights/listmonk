@@ -19,8 +19,7 @@ class VisualEditor extends HTMLElement {
     if (initial) {
       try { this._pending = JSON.parse(initial); } catch (e) { this._pending = null; }
     }
-    const base = this.getAttribute('base') || '/admin/static/email-builder';
-    const script = new URL(`${base}/email-builder.umd.js`, document.baseURI).href
+    const script = new URL(this.getAttribute('src'), document.baseURI).href
       .replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
     const iframe = document.createElement('iframe');

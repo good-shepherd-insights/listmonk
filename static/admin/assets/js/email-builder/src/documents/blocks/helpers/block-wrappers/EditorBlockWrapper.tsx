@@ -4,7 +4,7 @@ import { Box } from '@mui/material';
 
 import { useInspectorBelow } from '../../../../App/InspectorDrawer/useInspectorBelow';
 import { useCurrentBlockId } from '../../../editor/EditorBlock';
-import { setSelectedBlockId, useSelectedBlockId } from '../../../editor/EditorContext';
+import { setSelectedBlockId, useInspectorDrawerOpen, useSelectedBlockId } from '../../../editor/EditorContext';
 
 import TuneMenu from './TuneMenu';
 
@@ -17,15 +17,16 @@ export default function EditorBlockWrapper({ children }: TEditorBlockWrapperProp
   const [mouseInside, setMouseInside] = useState(false);
   const blockId = useCurrentBlockId();
   const inspectorBelow = useInspectorBelow();
+  const inspectorDrawerOpen = useInspectorDrawerOpen();
   const ref = useRef<HTMLDivElement>(null);
   const selected = selectedBlockId === blockId;
 
-  // The panel that opens below shrinks the e-mail area, so keep the tapped block in view.
+  // The panel that opens below shrinks the e-mail area, so keep the selected block in view.
   useEffect(() => {
-    if (selected && inspectorBelow) {
+    if (selected && inspectorBelow && inspectorDrawerOpen) {
       ref.current?.scrollIntoView({ block: 'nearest' });
     }
-  }, [selected, inspectorBelow]);
+  }, [selected, inspectorBelow, inspectorDrawerOpen]);
 
   let outline: CSSProperties['outline'];
   if (selected) {
