@@ -97,6 +97,7 @@ h2, h3, h4, h5 { color: var(--ink); }
 :is(button, a.button).small:not([role=tab], .nav-tab, [role=menuitem], .ghost) { padding: 5px 13px; font-size: var(--text-8); }
 :is(button, a.button).ghost { border-radius: var(--radius-field); color: var(--ink); font-weight: 500; }
 :is(button, a.button, [role=tab]):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+[role=tab]:focus-visible { outline-offset: -2px; }
 .user-trigger { padding: 4px 8px; }
 
 /* Fields */
@@ -113,6 +114,8 @@ input[role=switch]::before { background-color: #fff !important; }
 ot-taginput { border-radius: var(--radius-field) !important; border-color: var(--input) !important; min-height: 42px; }
 ot-taginput { padding: 5px 12px !important; margin-block-start: 6px; }
 ot-taginput input:not([type=checkbox]) { min-height: 28px; margin: 0; padding: 0; border: 0; }
+ot-taginput .badge { max-width: 100%; }
+ot-taginput .badge .avatar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-field] .badge button { padding: 0 !important; background: none !important; border: 0 !important; }
 .search-form fieldset.group { position: relative; min-width: 280px; }
 .search-form fieldset.group > input { border-radius: var(--radius-pill); padding-inline: 18px 46px; margin: 0; border-inline-end-color: var(--input) !important; }
@@ -175,17 +178,19 @@ section.campaigns td.name .avatar-label.vstack { flex-direction: row; justify-co
 section.campaigns td.name .avatar-label.vstack > :first-child { flex: 1 0 100%; }
 section.campaigns td.name .avatar-label.vstack > .hstack { width: auto; margin: 0; padding: 0; justify-content: flex-start; }
 
-section.lists .subscriber-breakdown { .status-confirmed { --meter-color: var(--success); } .status-unconfirmed { --meter-color: var(--action); } .status-unsubscribed { --meter-color: var(--danger); } }
+section.lists .subscriber-breakdown { .status-confirmed { --meter-color: var(--success); } .status-unconfirmed { --meter-color: var(--action); } .status-icon.status-unconfirmed { color: var(--warning); } .status-unsubscribed { --meter-color: var(--danger); } }
 /* Marks */
 .badge { padding: 3px 11px; border-radius: var(--radius-pill); font-size: .75rem; font-weight: 600; line-height: 1.5; }
 .badge.outline { border-color: var(--input); }
 .avatar { --avatar-light: var(--tone-neutral-bg); --avatar-mid: transparent; --avatar-accent: transparent; --avatar-dark: var(--text); }
 .avatar-initials { background: var(--tone-neutral-bg) !important; color: var(--text) !important; font-weight: 600; }
 .avatar > .avatar-icon:not(.avatar-user, .avatar-subscriber) > .avatar-initials { border-radius: 8px !important; }
-.avatar.xsmall > .avatar-icon, td .avatar:not(:has(> .avatar-subscriber, > .avatar-user)) > .avatar-icon { display: none; }
+/* Initials add nothing next to a name, but keep the icon that shows a subscription's status. */
+:is(.avatar.xsmall, td .avatar:not(:has(> .avatar-subscriber, > .avatar-user))) > .avatar-icon:not(:has(> .badge)) { display: none; }
+.avatar.xsmall > .avatar-icon > .badge { background: none; font-size: .75rem; }
 .avatar.xsmall { background: var(--tone-neutral-bg); border-radius: var(--radius-pill); padding: 1px 10px; }
 .avatar.xsmall > .avatar-label, .avatar.xsmall > a.avatar-label { font-size: .75rem; color: var(--text) !important; font-weight: 500; min-height: 0; }
-.tag { color: var(--muted-foreground) !important; }
+.tag:not(.badge) { color: var(--muted-foreground) !important; }
 [role=alert] { border-radius: var(--radius-inner); }
 
 /* Tabs */
