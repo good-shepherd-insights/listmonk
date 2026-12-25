@@ -103,7 +103,7 @@
         </p>
         <br />
         <p>
-            Transactional templates supports arbitrary parameters.
+            Transactional templates support arbitrary parameters.
             Render them using <code>.Tx.Data.YourParamName</code>. For more information,
             see the transactional mailing <a href="https://listmonk.app/docs/transactional">documentation</a>.
         </p>
