@@ -43,9 +43,10 @@
 </head>
 <body x-data="adminApp"{{ if .Data.Can "settings:get" }} data-error-events{{ end }}>
 	<div id="app">
-		<header class="topbar" x-data="{ navOpen: false }" :class="{ 'is-open': navOpen }" @keydown.escape="navOpen = false">
+		<header class="topbar" x-data="{ navOpen: false, narrow: false }" x-init="const mq = matchMedia('(max-width: 1040px)'); narrow = mq.matches; mq.addEventListener('change', (e) => { narrow = e.matches; })"
+			:class="{ 'is-open': navOpen }" @keydown.escape="if (navOpen) { navOpen = false; $refs.navToggle.focus(); }">
 			<div class="topbar-row">
-				<button type="button" class="ghost icon nav-toggle" aria-label="Menu" aria-controls="main-nav" :aria-expanded="navOpen" @click="navOpen = !navOpen">{{ Icon "menu" }}</button>
+				<button type="button" x-ref="navToggle" class="ghost icon nav-toggle" aria-label="Menu" aria-controls="main-nav" :aria-expanded="navOpen" @click="navOpen = !navOpen">{{ Icon "menu" }}</button>
 				<a class="topbar-site" href="{{ .RootURL }}" target="_blank" rel="noopener noreferrer">{{ .SiteName }} {{ Icon "arrow-up-right" }}</a>
 				<a class="topbar-brand" href="{{ URI "/admin" }}" aria-label="Courier">{{ template "wordmark" }}</a>
 				<div class="topbar-end">

@@ -132,7 +132,7 @@ fieldset.card { margin-block-end: 20px; }
 fieldset:not(.card, .group) { border: 0; padding: 0; margin: 0; }
 fieldset:not(.card, .group) > legend { float: none; padding: 0; margin: 0 0 10px; font-size: var(--text-8); font-weight: 600; color: var(--ink); }
 section.users[x-data^=userForm], section.roles[x-data^=roleForm], section.user-profile { max-width: 800px; margin-inline: auto; }
-[role=main] fieldset.group:has(> button:not(.small)), main fieldset.group:not(.search-form *):has(> button) { gap: 8px; }
+main fieldset.group:not(.search-form *):has(> button) { gap: 8px; }
 main fieldset.group:not(.search-form *) > :is(input, select, button) { border-radius: var(--radius-field) !important; margin-block-start: 0; }
 main fieldset.group:not(.search-form *) > button { border-radius: var(--radius-pill) !important; }
 .rte-swatches button.rte-swatch { width: 26px; height: 26px; min-height: 0; padding: 0; border: 1px solid var(--border); border-radius: 50%; }
@@ -238,6 +238,8 @@ body.admin-public { min-height: 100vh; display: grid; padding: 0; background: va
 
 @media (max-width: 1040px) {
   .topbar { position: sticky; top: 0; }
+  .sidebar-nav { top: 76px; }
+  main .rte-toolbar { top: 60px; }
   .topbar-row { grid-template-columns: auto auto minmax(0, 1fr); padding: 8px 16px; gap: 8px; min-height: 60px; }
   .topbar-site, .user-label { display: none; }
   .nav-toggle { display: inline-flex; font-size: 1.25rem; }
@@ -246,7 +248,7 @@ body.admin-public { min-height: 100vh; display: grid; padding: 0; background: va
   .topbar.is-open .topnav { display: flex; }
   .topnav .nav-tab, .topnav .nav-tab:hover:not(:disabled) { width: 100%; justify-content: flex-start; height: 46px; margin: 0; border: 0; }
   .topnav .nav-group { display: block; border-top: 1px solid var(--border); }
-  .topnav .nav-group > .nav-tab { pointer-events: none; color: var(--muted-foreground) !important; font-size: var(--text-8); height: 38px; font-weight: 500 !important; }
+  .topnav .nav-group > .nav-tab { color: var(--muted-foreground) !important; font-size: var(--text-8); height: 38px; font-weight: 500 !important; }
   .topnav .nav-group > .nav-tab .icon { display: none; }
   .topnav .nav-group > menu[popover] { display: block; position: static; opacity: 1; transform: none; width: 100%; padding: 0 0 8px !important; margin: 0; border: 0 !important; box-shadow: none !important; background: none !important; }
   .topnav .nav-group > menu [role=menuitem] { padding: 11px 12px; font-size: .9375rem; }
@@ -271,8 +273,8 @@ body.admin-public { min-height: 100vh; display: grid; padding: 0; background: va
 }
 
 /* Sign in: the form on the left, what Courier does on the right. */
-body.admin-public .auth { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100vh; }
-.auth-form { display: flex; flex-direction: column; padding: 32px clamp(24px, 5vw, 80px); background: var(--card); }
+body.admin-public .auth:has(.auth-side) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100vh; }
+.auth-form { display: flex; flex-direction: column; min-height: 100vh; padding: 32px clamp(24px, 5vw, 80px); background: var(--card); }
 .auth-logo { color: var(--ink); align-self: flex-start; }
 .auth-body { width: 100%; max-width: 400px; margin: auto; padding: 40px 0; }
 .auth-body .page-title { margin-bottom: 24px !important; }
@@ -284,6 +286,6 @@ body.admin-public .auth { display: grid; grid-template-columns: minmax(0, 5fr) m
 .auth-side ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--border); }
 .auth-side li { margin: 0; padding: 14px 0; border-top: 1px solid var(--border); color: var(--ink); }
 @media (max-width: 860px) {
-  body.admin-public .auth { grid-template-columns: 1fr; }
+  body.admin-public .auth:has(.auth-side) { grid-template-columns: 1fr; }
   .auth-side { display: none; }
 }

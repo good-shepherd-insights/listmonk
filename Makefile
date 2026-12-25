@@ -108,7 +108,7 @@ build-email-builder: $(EMAIL_BUILDER_BUNDLE)
 
 .PHONY: clean
 clean:
-	rm -f "$(BIN)" "$(FRONTEND_ICONS)" static/public/static/altcha.umd.js
+	rm -f "$(BIN)" "$(FRONTEND_ICONS)" static/public/static/altcha.umd.js static/public/static/Onest-*.woff2
 	rm -rf "$(EMAIL_BUILDER)/dist" dist
 	if [ -d "$(FRONTEND_DIST)" ]; then find "$(FRONTEND_DIST)" -mindepth 1 -delete; fi
 

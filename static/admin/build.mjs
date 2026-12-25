@@ -29,7 +29,9 @@ async function build() {
   await cp(path.join(root, 'assets/css/style.css'), path.join(dist, 'style.css'));
   await cp(path.join(root, 'assets/css/courier.css'), path.join(dist, 'courier.css'));
   // The public pages use the same font.
-  await cp(path.join(root, 'assets/static/fonts/Onest-Latin.woff2'), path.join(root, '../public/static/onest.woff2'));
+  for (const f of ['Onest-Latin.woff2', 'Onest-LatinExt.woff2']) {
+    await cp(path.join(root, 'assets/static/fonts', f), path.join(root, '../public/static', f));
+  }
   // Rich text editor styles, loaded only on pages that render the editor partial.
   await cp(path.join(root, 'assets/css/richtext.css'), path.join(dist, 'richtext.css'));
 

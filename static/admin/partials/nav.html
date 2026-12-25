@@ -4,7 +4,7 @@
 <nav id="main-nav" class="topnav" aria-label="Main">
 	<a class="nav-tab" href="{{ URI "/admin" }}" {{ IsNav $p "dashboard" }}>{{ .L.T "globals.terms.dashboard" }}</a>
 	{{- if Can $u "campaigns:get" "campaigns:get_all" }}
-	<a class="nav-tab" href="{{ URI "/admin/campaigns" }}" {{ IsNav $p "campaigns.all" }}>{{ .L.T "globals.terms.campaigns" }}</a>
+	<a class="nav-tab" href="{{ URI "/admin/campaigns" }}" {{ IsNav $p "campaigns.all" }}{{ if eq $p "campaigns.new" }} data-active{{ end }}>{{ .L.T "globals.terms.campaigns" }}</a>
 	{{- end }}
 	{{- if Can $u "templates:get" }}
 	<a class="nav-tab" href="{{ URI "/admin/templates" }}" {{ IsNav $p "campaigns.templates" }}>{{ .L.T "globals.terms.templates" }}</a>
@@ -14,7 +14,7 @@
 	{{- end }}
 	{{- if Can $u "subscribers:get" "subscribers:get_all" "subscribers:manage" "subscribers:import" "bounces:get" }}
 	<ot-dropdown class="nav-group">
-		<button type="button" class="nav-tab" popovertarget="nav-subscribers"{{ if or (eq $p "subscribers.all") (eq $p "subscribers.import") (eq $p "subscribers.bounces") }} data-active{{ end }}>{{ .L.T "globals.terms.subscribers" }} {{ Icon "chevron-down" }}</button>
+		<button type="button" class="nav-tab" :inert="narrow" popovertarget="nav-subscribers"{{ if or (eq $p "subscribers.all") (eq $p "subscribers.import") (eq $p "subscribers.bounces") }} data-active{{ end }}>{{ .L.T "globals.terms.subscribers" }} {{ Icon "chevron-down" }}</button>
 		<menu popover id="nav-subscribers">
 				{{- if Can $u "subscribers:get" "subscribers:get_all" }}
 				<a role="menuitem" class="button ghost" href="{{ URI "/admin/subscribers" }}" {{ IsNav $p "subscribers.all" }}>{{ .L.T "menu.allSubscribers" }}</a>
@@ -29,7 +29,7 @@
 	</ot-dropdown>
 	{{- end }}
 	<ot-dropdown class="nav-group">
-		<button type="button" class="nav-tab" popovertarget="nav-lists"{{ if or (eq $p "lists.all") (eq $p "lists.archived") (eq $p "lists.forms") }} data-active{{ end }}>{{ .L.T "globals.terms.lists" }} {{ Icon "chevron-down" }}</button>
+		<button type="button" class="nav-tab" :inert="narrow" popovertarget="nav-lists"{{ if or (eq $p "lists.all") (eq $p "lists.archived") (eq $p "lists.forms") }} data-active{{ end }}>{{ .L.T "globals.terms.lists" }} {{ Icon "chevron-down" }}</button>
 		<menu popover id="nav-lists">
 				<a role="menuitem" class="button ghost" href="{{ URI "/admin/lists" }}" {{ IsNav $p "lists.all" }}>{{ .L.T "menu.allLists" }}</a>
 				<a role="menuitem" class="button ghost" href="{{ URI "/admin/lists" }}?status=archived" {{ IsNav $p "lists.archived" }}>{{ .L.T "globals.terms.archived" }}</a>
@@ -37,7 +37,7 @@
 		</menu>
 	</ot-dropdown>
 	<ot-dropdown class="nav-group">
-		<button type="button" class="nav-tab" popovertarget="nav-analytics"{{ if or (eq $p "campaigns.analytics") (eq $p "lists.analytics") }} data-active{{ end }}>{{ .L.T "globals.terms.analytics" }} {{ Icon "chevron-down" }}</button>
+		<button type="button" class="nav-tab" :inert="narrow" popovertarget="nav-analytics"{{ if or (eq $p "campaigns.analytics") (eq $p "lists.analytics") }} data-active{{ end }}>{{ .L.T "globals.terms.analytics" }} {{ Icon "chevron-down" }}</button>
 		<menu popover id="nav-analytics">
 				{{- if Can $u "campaigns:get_analytics" }}
 				<a role="menuitem" class="button ghost" href="{{ URI "/admin/campaigns/analytics" }}" {{ IsNav $p "campaigns.analytics" }}>{{ .L.T "globals.terms.campaigns" }}</a>
@@ -47,7 +47,7 @@
 	</ot-dropdown>
 	{{- if Can $u "settings:get" "settings:manage" "settings:maintain" "users:get" "users:manage" "roles:get" "roles:manage" }}
 	<ot-dropdown class="nav-group">
-		<button type="button" class="nav-tab" popovertarget="nav-settings"{{ if or (eq $p "settings.all") (eq $p "settings.logs") (eq $p "settings.maintenance") (eq $p "users.users") (eq $p "users.user-roles") (eq $p "users.list-roles") }} data-active{{ end }}>{{ .L.T "globals.terms.settings" }} {{ Icon "chevron-down" }}</button>
+		<button type="button" class="nav-tab" :inert="narrow" popovertarget="nav-settings"{{ if or (eq $p "settings.all") (eq $p "settings.logs") (eq $p "settings.maintenance") (eq $p "users.users") (eq $p "users.user-roles") (eq $p "users.list-roles") }} data-active{{ end }}>{{ .L.T "globals.terms.settings" }} {{ Icon "chevron-down" }}</button>
 		<menu popover id="nav-settings">
 				{{- if Can $u "settings:get" }}
 				<a role="menuitem" class="button ghost" href="{{ URI "/admin/settings" }}" {{ IsNav $p "settings.all" }}>{{ .L.T "globals.terms.settings" }}</a>
@@ -57,8 +57,6 @@
 				{{- end }}
 				{{- if Can $u "roles:get" }}
 				<a role="menuitem" class="button ghost" href="{{ URI "/admin/users/roles" }}" {{ IsNav $p "users.user-roles" }}>{{ .L.T "users.userRoles" }}</a>
-				{{- end }}
-				{{- if Can $u "roles:get" }}
 				<a role="menuitem" class="button ghost" href="{{ URI "/admin/users/roles/lists" }}" {{ IsNav $p "users.list-roles" }}>{{ .L.T "users.listRoles" }}</a>
 				{{- end }}
 				{{- if Can $u "settings:get" }}

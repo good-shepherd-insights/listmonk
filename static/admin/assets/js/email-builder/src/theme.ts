@@ -366,6 +366,15 @@ const THEME = createTheme(BASE_THEME, {
         },
       },
     },
+    MuiToggleButtonGroup: {
+      styleOverrides: {
+        grouped: {
+          '&:not(:first-of-type)': {
+            borderLeftColor: FIELD_BORDER,
+          },
+        },
+      },
+    },
     MuiSwitch: {
       styleOverrides: {
         switchBase: {

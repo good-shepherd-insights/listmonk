@@ -32,7 +32,8 @@
             }
                 .header img {
                     display: block;
-                    width: 125px;
+                    width: auto;
+                    max-width: 220px;
                     height: 32px;
                 }
             .wrap {
@@ -94,7 +95,7 @@
     <div class="gutter">
     <div class="header">
         {{ if ne LogoURL "" }}
-            <img src="{{ LogoURL }}" alt="Courier" width="125" height="32" />
+            <img src="{{ LogoURL }}" alt="Courier" height="32" />
         {{ end }}
     </div>
     <div class="wrap">

@@ -39,7 +39,9 @@
 <body class="admin-public">
 	<main class="auth">
 		<div class="auth-form">
-			<a class="auth-logo" href="{{ if .EnablePublicSubPage }}{{ .RootURL}}/subscription/form{{ end }}" aria-label="Courier">{{ template "wordmark" }}</a>
+			<a class="auth-logo" href="{{ if .EnablePublicSubPage }}{{ .RootURL}}/subscription/form{{ end }}" aria-label="{{ .SiteName }}">
+				{{- if ne .LogoURL "" }}<img src="{{ .LogoURL }}" alt="{{ .SiteName }}" />{{ else }}{{ template "wordmark" }}{{ end -}}
+			</a>
 			<div class="auth-body">
 {{ end }}
 
@@ -47,6 +49,8 @@
 			</div>
 			<footer class="auth-foot">{{ template "powered-by" }}</footer>
 		</div>
+		{{- /* This text is only written in English. */}}
+		{{- if eq (L.T "_.code") "en" }}
 		<aside class="auth-side">
 			<div>
 				<h2>Write it, send it and see who opened it.</h2>
@@ -58,11 +62,8 @@
 				</ul>
 			</div>
 		</aside>
+		{{- end }}
 	</main>
 </body>
 </html>
 {{ end }}
-
-{{ define "powered-by" -}}
-{{ L.T "public.poweredBy" }} Courier, built on <a target="_blank" rel="noreferrer" href="https://listmonk.app">listmonk</a>
-{{- end }}
