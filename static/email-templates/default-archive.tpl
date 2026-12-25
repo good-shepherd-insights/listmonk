@@ -7,56 +7,64 @@
         <base target="_blank">
         <style>
             body {
-                background-color: #F0F1F3;
-                font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, sans-serif;
-                font-size: 15px;
+                background-color: #faf9f7;
+                font-family: Onest, 'Helvetica Neue', 'Segoe UI', Helvetica, sans-serif;
+                font-size: 16px;
                 line-height: 26px;
                 margin: 0;
-                color: #444;
+                padding: 0 12px;
+                color: #45474d;
+            }
+
+            h1, h2, h3, h4, strong {
+                color: #16171b;
             }
 
             pre {
-                background: #f4f4f4f4;
+                background: #f4f3ef;
                 padding: 2px;
             }
 
             table {
                 width: 100%;
-                border: 1px solid #ddd;
+                border: 1px solid #e7e5e0;
             }
             table td {
-                border-color: #ddd;
+                border-color: #e7e5e0;
                 padding: 5px;
             }
 
             .wrap {
                 background-color: #fff;
-                padding: 30px;
-                max-width: 525px;
+                box-sizing: border-box;
+                padding: 32px;
+                max-width: 560px;
                 margin: 0 auto;
-                border-radius: 5px;
+                border: 1px solid #e7e5e0;
+                border-radius: 20px;
             }
 
             .button {
-                background: #0055d4;
-                border-radius: 3px;
+                background: #ffb612;
+                border: 1px solid #e09c00;
+                border-radius: 999px;
                 text-decoration: none !important;
-                color: #fff !important;
-                font-weight: bold;
-                padding: 10px 30px;
+                color: #16171b !important;
+                font-weight: 600;
+                padding: 10px 22px;
                 display: inline-block;
             }
             .button:hover {
-                background: #111;
+                background: #f2a900;
             }
 
             .footer {
                 text-align: center;
-                font-size: 12px;
-                color: #888;
+                font-size: 13px;
+                color: #6a6c72;
             }
                 .footer a {
-                    color: #888;
+                    color: #6a6c72;
                     margin-right: 5px;
                 }
 
@@ -70,10 +78,10 @@
             }
 
             a {
-                color: #0055d4;
+                color: #16171b;
             }
                 a:hover {
-                    color: #111;
+                    color: #45474d;
                 }
             @media screen and (max-width: 600px) {
                 .wrap {
@@ -85,14 +93,14 @@
             }
         </style>
     </head>
-<body style="background-color: #F0F1F3;font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, sans-serif;font-size: 15px;line-height: 26px;margin: 0;color: #444;">
+<body style="background-color: #faf9f7;font-family: Onest, 'Helvetica Neue', 'Segoe UI', Helvetica, sans-serif;font-size: 16px;line-height: 26px;margin: 0;padding: 0 12px;color: #45474d;">
     <div class="gutter" style="padding: 30px;">&nbsp;</div>
-    <div class="wrap" style="background-color: #fff;padding: 30px;max-width: 525px;margin: 0 auto;border-radius: 5px;">
+    <div class="wrap" style="background-color: #fff;box-sizing: border-box;padding: 32px;max-width: 560px;margin: 0 auto;border: 1px solid #e7e5e0;border-radius: 20px;">
         {{ template "content" . }}
     </div>
     
-    <div class="footer" style="text-align: center;font-size: 12px;color: #888;">
-        <p>{{ L.T "public.poweredBy" }} <a href="https://listmonk.app" target="_blank" rel="noreferrer" style="color: #888;">listmonk</a></p>
+    <div class="footer" style="text-align: center;font-size: 13px;color: #6a6c72;">
+        <p>{{ L.T "public.poweredBy" }} Courier, built on <a href="https://listmonk.app" target="_blank" rel="noreferrer" style="color: #6a6c72;">listmonk</a></p>
     </div>
 </body>
 </html>

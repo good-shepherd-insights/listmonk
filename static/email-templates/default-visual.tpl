@@ -5,7 +5,7 @@
   </head>
   <body>
     <div
-      style='background-color:#F5F5F5;color:#262626;font-family:"Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif;font-size:16px;font-weight:400;letter-spacing:0.15008px;line-height:1.5;margin:0;padding:32px 0;min-height:100%;width:100%'
+      style='background-color:#FAF9F7;color:#16171B;font-family:"Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif;font-size:16px;font-weight:400;letter-spacing:0.15008px;line-height:1.5;margin:0;padding:32px 0;min-height:100%;width:100%'
     >
       <table align="center" width="100%" style="margin:0 auto;max-width:600px;background-color:#FFFFFF" role="presentation" cellspacing="0" cellpadding="0" border="0">
         <tbody>
@@ -34,22 +34,22 @@
                 </p>
               </div>
               <div style="padding:16px 0px 16px 0px">
-                <hr style="width:100%;border:none;border-top:1px solid #CCCCCC;margin:0"/>
+                <hr style="width:100%;border:none;border-top:1px solid #E7E5E0;margin:0"/>
               </div>
               <div style="padding:16px 24px 16px 24px">
                 <a href="https://listmonk.app"
-                  style="color:#FFFFFF;font-size:16px;font-weight:bold;background-color:#0055d4;border-radius:4px;display:inline-block;padding:12px 20px;text-decoration:none"
+                  style="color:#16171B;font-size:16px;font-weight:bold;background-color:#FFB612;border-radius:64px;display:inline-block;padding:12px 20px;text-decoration:none"
                   target="_blank">
                   <span><!--[if mso]><i style="letter-spacing: 20px;mso-font-width:-100%;mso-text-raise:30" hidden>&nbsp;</i><![endif]--></span>
                   <span>This is a button</span>
                   <span><!--[if mso]><i style="letter-spacing: 20px;mso-font-width:-100%" hidden>&nbsp;</i><![endif]--></span>
                 </a>
               </div>
-              <div style="background-color:#F5F5F5;font-size:12px;font-weight:normal;text-align:center;padding:16px 24px 16px 24px">
+              <div style="background-color:#FAF9F7;font-size:12px;font-weight:normal;text-align:center;padding:16px 24px 16px 24px">
                 <p>
-                  <a href="{{ UnsubscribeURL }}" style="color: #888;">{{ L.T "globals.buttons.unsubscribe" }}</a>
+                  <a href="{{ UnsubscribeURL }}" style="color: #6a6c72;">{{ L.T "globals.buttons.unsubscribe" }}</a>
                   &nbsp;&nbsp;&nbsp;&nbsp;
-                  <a href="{{ MessageURL }}"style="color: #888;">{{ L.T "email.viewInBrowser" }}</a>
+                  <a href="{{ MessageURL }}"style="color: #6a6c72;">{{ L.T "email.viewInBrowser" }}</a>
                   {{ TrackView }}
                 </p>
               </div>
