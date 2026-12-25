@@ -18,9 +18,9 @@ export default function EditorBlockWrapper({ children }: TEditorBlockWrapperProp
 
   let outline: CSSProperties['outline'];
   if (selectedBlockId === blockId) {
-    outline = '2px solid rgba(0,121,204, 1)';
+    outline = '2px solid rgba(22,23,27, 1)';
   } else if (mouseInside) {
-    outline = '2px solid rgba(0,121,204, 0.3)';
+    outline = '2px solid rgba(22,23,27, 0.3)';
   }
 
   const renderMenu = () => {

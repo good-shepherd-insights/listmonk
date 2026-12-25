@@ -2,7 +2,7 @@
 {{ template "admin-header" . }}
 {{- $crumbTitle := .L.T "templates.newTemplate" -}}
 {{- if not .Data.IsNew }}{{ $crumbTitle = .Data.Template.Name }}{{ end -}}
-{{ template "breadcrumbs" dict "Root" . "Current" $crumbTitle "Parents" (list (dict "Label" (.L.T "globals.terms.campaigns") "URL" (URI "/admin/campaigns") "CanLink" (.Data.Can "campaigns:get" "campaigns:get_all")) (dict "Label" (.L.T "globals.terms.templates") "URL" (URI "/admin/templates") "CanLink" (.Data.Can "templates:get"))) }}
+{{ template "breadcrumbs" dict "Root" . "Current" $crumbTitle "Parents" (list (dict "Label" (.L.T "globals.terms.templates") "URL" (URI "/admin/templates") "CanLink" (.Data.Can "templates:get"))) }}
 {{- $d := .Data -}}
 {{- $t := $d.Template -}}
 {{- $isNew := $d.IsNew -}}

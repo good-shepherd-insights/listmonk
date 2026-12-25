@@ -82,6 +82,8 @@ export function lineChart(id, rows, comparison) {
     borderColor: color,
     backgroundColor: `${color.replace('rgb(', 'rgba(').replace(')', ', 0.0314)')}`,
     borderWidth: 2,
+    pointRadius: 0,
+    pointHoverRadius: 4,
     fill: true,
     tension: 0.35,
     pointBorderWidth: 0.5,
@@ -114,9 +116,9 @@ export function lineChart(id, rows, comparison) {
         x: {
           grid: { display: false },
           border: { display: false },
-          ticks: { font: { size: 10 }, color: chartThemeColor('muted-foreground') },
+          ticks: { maxTicksLimit: 6, maxRotation: 0, autoSkipPadding: 24, color: chartThemeColor('muted-foreground') },
         },
-        y: { grid: { display: false }, border: { display: false }, ticks: { precision: 0 } },
+        y: { grid: { color: chartThemeColor('border') }, border: { display: false }, ticks: { precision: 0, maxTicksLimit: 5, color: chartThemeColor('muted-foreground') } },
       },
     },
   });

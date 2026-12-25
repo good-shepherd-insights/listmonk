@@ -50,7 +50,7 @@
 		<thead>
 			<tr>
 				{{ if not $readonly }}<th width="5%"><input type="checkbox" aria-label="{{ $root.L.T "globals.buttons.toggleSelect" }}"></th>{{ end }}
-				<th width="38%" class="cy-name">{{ $d.Page.SortLink $tableBase "name" ($root.L.T "globals.fields.name") }}</th>
+				<th width="34%" class="cy-name">{{ $d.Page.SortLink $tableBase "name" ($root.L.T "globals.fields.name") }}</th>
 				<th width="12%" class="cy-type">
 					<div class="flex items-center justify-between gap-1">
 						{{ $root.L.T "globals.fields.status" }}
@@ -66,7 +66,7 @@
 						</ot-dropdown>
 					</div>
 				</th>
-				<th width="12%">{{ $root.L.T "globals.terms.stats" }}</th>
+				<th width="16%">{{ $root.L.T "globals.terms.stats" }}</th>
 				<th width="10%">{{ $root.L.T "globals.terms.analytics" }}</th>
 				<th width="18%" class="cy-timestamp">
 					<div class="timestamp-sort">

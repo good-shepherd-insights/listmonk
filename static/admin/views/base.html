@@ -13,10 +13,11 @@
 	</script>
 
 	{{/* No ?v= cache-busting unlike other assets here. This is to match the same path in style.css to avoid double loading. */}}
-	<link rel="preload" href="{{ URI "/admin/static/fonts/Geist-Variable.woff2" }}" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="{{ URI "/admin/static/fonts/Onest-Latin.woff2" }}" as="font" type="font/woff2" crossorigin />
 
 	<link href="{{ URI "/admin/static/oat.min.css" }}?v={{ .AssetVersion }}" rel="stylesheet" type="text/css" />
 	<link href="{{ URI "/admin/static/style.css" }}?v={{ .AssetVersion }}" rel="stylesheet" type="text/css" />
+	<link href="{{ URI "/admin/static/courier.css" }}?v={{ .AssetVersion }}" rel="stylesheet" type="text/css" />
 	<link href="{{ URI "/admin/custom.css" }}?v={{ .CustomAssetVersion }}" rel="stylesheet" type="text/css" />
 	<script>
 		window._LM_I18N = {{ .I18nJS }};
@@ -41,26 +42,13 @@
 	{{ template "admin-head-assets" . }}
 </head>
 <body x-data="adminApp"{{ if .Data.Can "settings:get" }} data-error-events{{ end }}>
-	<div id="app" data-sidebar-layout>
-		<aside data-sidebar>
-			<header class="sidebar-branding">
-				<a href="{{ URI "/admin" }}"><img src="{{ URI "/admin/static/logo.svg" }}?v={{ .AssetVersion }}" alt="listmonk" /></a>
-			</header>
-			{{ template "admin-sidebar" . }}
-
-			<footer id="footer">
-				<span class="text-light text-8" title="Page render time">{{ .ReqDuration }}</span>
-			</footer>
-		</aside>
-
-		<main>
-			<header class="main-bar">
-				<div class="mobile-branding">
-					<button data-sidebar-toggle type="button" aria-label="Toggle sidebar menu" class="small">
-						{{ Icon "menu" }}
-					</button>
-					<a href="{{ URI "/admin" }}"><img src="{{ URI "/admin/static/favicon.png" }}?v={{ .AssetVersion }}" alt="listmonk" /></a>
-				</div>
+	<div id="app">
+		<header class="topbar" x-data="{ navOpen: false }" :class="{ 'is-open': navOpen }" @keydown.escape="navOpen = false">
+			<div class="topbar-row">
+				<button type="button" class="ghost icon nav-toggle" aria-label="Menu" aria-controls="main-nav" :aria-expanded="navOpen" @click="navOpen = !navOpen">{{ Icon "menu" }}</button>
+				<a class="topbar-site" href="{{ .RootURL }}" target="_blank" rel="noopener noreferrer">{{ .SiteName }} {{ Icon "arrow-up-right" }}</a>
+				<a class="topbar-brand" href="{{ URI "/admin" }}" aria-label="Courier">{{ template "wordmark" }}</a>
+				<div class="topbar-end">
 				{{ with .Data.Profile }}
 					<ot-dropdown>
 						<button popovertarget="user-menu" type="button" class="user-nav-button ghost small user-trigger">
@@ -81,7 +69,12 @@
 						</menu>
 					</ot-dropdown>
 				{{ end }}
-			</header>
+				</div>
+			</div>
+			{{ template "admin-nav" . }}
+		</header>
+
+		<main>
 			<div class="container">
 				{{ template "admin-global-notices" . }}
 {{ end }}

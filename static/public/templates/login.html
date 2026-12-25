@@ -7,7 +7,7 @@
 	{{ end }}
 
 	{{ if .Data.PasswordEnabled }}
-		<h4 class="page-title">{{ .L.T "globals.buttons.login"}}</h4>
+		<h1 class="page-title">{{ .L.T "globals.buttons.login" }}</h1>
 		<form method="post" action="{{ URI "/admin/login" }}">
 			<input type="hidden" name="nonce" value="{{ .Data.Nonce }}" />
 			<input type="hidden" name="next" value="{{ .Data.NextURI }}" />

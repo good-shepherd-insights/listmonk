@@ -1064,7 +1064,8 @@ func initHTTPServer(cfg *Config, urlCfg *UrlConfig, i *i18n.I18n, fs stuffbin.Fi
 
 	// Admin templates live in /admin/views and /admin/partials, plus nested
 	// module partials like /admin/partials/settings. Glob both levels and parse
-	// them into a single template set (all files use {{ define }} blocks).
+	// them into a single template set (all files use {{ define }} blocks). The
+	// wordmark is shared with the public pages.
 	adminPaths, err := fs.Glob("/admin/*/*.html")
 	if err != nil {
 		lo.Fatalf("error globbing admin templates: %v", err)
@@ -1073,7 +1074,7 @@ func initHTTPServer(cfg *Config, urlCfg *UrlConfig, i *i18n.I18n, fs stuffbin.Fi
 	if err != nil {
 		lo.Fatalf("error globbing nested admin templates: %v", err)
 	}
-	adminTpl, err := stuffbin.ParseTemplates(tplFuncs, fs, append(adminPaths, nestedPaths...)...)
+	adminTpl, err := stuffbin.ParseTemplates(tplFuncs, fs, append(append(adminPaths, nestedPaths...), "/public/templates/wordmark.html")...)
 	if err != nil {
 		lo.Fatalf("error parsing admin templates: %v", err)
 	}

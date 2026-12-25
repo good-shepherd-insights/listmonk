@@ -8,7 +8,7 @@ type BlockMenuButtonProps = {
   onClick: () => void;
 };
 
-const BUTTON_SX: SxProps = { p: 1.5, display: 'flex', flexDirection: 'column' };
+const BUTTON_SX: SxProps = { p: 1.5, display: 'flex', flexDirection: 'column', borderRadius: '12px' };
 const ICON_SX: SxProps = {
   mb: 0.75,
   width: '100%',
@@ -18,6 +18,7 @@ const ICON_SX: SxProps = {
   p: 1,
   border: '1px solid',
   borderColor: 'cadet.300',
+  borderRadius: '10px',
 };
 
 export default function BlockTypeButton({ label, icon, onClick }: BlockMenuButtonProps) {

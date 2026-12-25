@@ -5,16 +5,16 @@ import { api } from '../main.js';
 import { chartDate, chartThemeColor, lineTooltip } from '../charts.js';
 import { tagAutocomplete, tagNode } from '../tag-selector.js';
 
-const chartColorRed = '#ee7d5b';
+const chartColorRed = '#b3261e';
 const chartColors = [
-  '#0055d4',
-  '#FFB50D',
-  '#41AC9C',
+  chartThemeColor('primary'),
+  '#d99a00',
+  '#1c7a45',
+  '#5b5f97',
   chartColorRed,
-  '#7FC7BC',
-  '#3a82d6',
-  '#688ED9',
-  '#FFC43D',
+  '#2f7f8f',
+  '#a34f7d',
+  '#6a6c72',
 ];
 
 const DEFAULT_DONUT = {
@@ -49,7 +49,9 @@ const DEFAULT_LINE = {
   type: 'line',
   options: {
     responsive: true,
-    lineTension: 0.5,
+    lineTension: 0.3,
+    pointRadius: 0,
+    pointHoverRadius: 4,
     maintainAspectRatio: false,
     interaction: { intersect: false, mode: 'index' },
     plugins: {
@@ -60,12 +62,14 @@ const DEFAULT_LINE = {
       x: {
         grid: { display: false },
         ticks: {
-          font: { size: 10 },
+          maxTicksLimit: 6,
+          maxRotation: 0,
+          autoSkipPadding: 24,
           color: chartThemeColor('muted-foreground'),
           callback(value) { return chartDate(this.getLabelForValue(value), window._analytics?.interval); },
         },
       },
-      y: { grid: { display: false }, ticks: { precision: 0 } },
+      y: { grid: { color: chartThemeColor('border') }, border: { display: false }, ticks: { precision: 0, maxTicksLimit: 5, color: chartThemeColor('muted-foreground') } },
     },
   },
 };
@@ -75,7 +79,7 @@ const DEFAULT_BAR = {
   options: {
     responsive: true,
     indexAxis: 'y',
-    barThickness: 40,
+    barThickness: 20,
     maintainAspectRatio: false,
     plugins: {
       legend: { display: false },
@@ -308,7 +312,7 @@ function renderLinks(rows) {
 
   draw('chart-links', DEFAULT_BAR, {
     labels,
-    datasets: [{ data: rows.map((l) => l.count), backgroundColor: chartColors }],
+    datasets: [{ data: rows.map((l) => l.count), backgroundColor: chartColors[0] }],
   }, {
     onClick: (e) => {
       const bars = e.chart.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);

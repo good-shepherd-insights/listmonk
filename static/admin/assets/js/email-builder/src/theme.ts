@@ -2,24 +2,33 @@ import {
   alpha, createTheme, darken, lighten,
 } from '@mui/material/styles';
 
-const BRAND_NAVY = '#212443';
-const BRAND_BLUE = '#0079CC';
-const BRAND_GREEN = '#1F8466';
-const BRAND_RED = '#E81212';
+// Inlined because the editor runs in a sandboxed iframe that can't fetch fonts.
+import onest from '../../../static/fonts/Onest-Latin.woff2?inline';
+
+const INK = '#16171B';
+const ACTION = '#FFB612';
+const ACTION_EDGE = '#E09C00';
+const ACTION_HOVER = '#F2A900';
+const TRAY = '#F4F3EF';
+const BORDER = '#E7E5E0';
+const FIELD_BORDER = '#D3D0C8';
+const BODY_TEXT = '#45474D';
+const BRAND_GREEN = '#1C7A45';
+const BRAND_RED = '#B3261E';
 const BRAND_YELLOW = '#F6DC9F';
 const BRAND_PURPLE = '#6C0E7C';
 const BRAND_BROWN = '#CC996C';
-const STANDARD_FONT_FAMILY = 'sans-serif, "Segoe UI", Roboto, Helvetica, Arial';
+const STANDARD_FONT_FAMILY = 'Onest, sans-serif, "Segoe UI", Roboto, Helvetica, Arial';
 const MONOSPACE_FONT_FAMILY = 'monospace, Menlo, Monaco, "Segoe UI Mono", "Roboto Mono"';
 
 const BASE_THEME = createTheme({
   palette: {
     background: {
-      default: '#f2f5f7',
+      default: TRAY,
     },
     text: {
-      primary: '#1F1F21',
-      secondary: '#4F4F4F',
+      primary: INK,
+      secondary: '#6A6C72',
     },
   },
   typography: {
@@ -30,8 +39,8 @@ const BASE_THEME = createTheme({
 const THEME = createTheme(BASE_THEME, {
   palette: {
     brand: {
-      navy: BRAND_NAVY,
-      blue: BRAND_BLUE,
+      navy: INK,
+      blue: INK,
       red: BRAND_RED,
       green: BRAND_GREEN,
       yellow: BRAND_YELLOW,
@@ -49,11 +58,11 @@ const THEME = createTheme(BASE_THEME, {
       dark: darken(BRAND_RED, 0.15),
     },
     cadet: {
-      100: '#F9FAFB',
-      200: '#F2F5F7',
-      300: '#DCE4EA',
-      400: '#A8BBCA',
-      500: '#6A8BA4',
+      100: '#FAF9F7',
+      200: TRAY,
+      300: BORDER,
+      400: FIELD_BORDER,
+      500: '#6A6C72',
     },
     highlight: {
       100: lighten(BRAND_YELLOW, 0.8),
@@ -63,17 +72,26 @@ const THEME = createTheme(BASE_THEME, {
       500: BRAND_YELLOW,
     },
     info: {
-      main: BRAND_BLUE,
+      main: INK,
     },
     primary: {
-      main: BRAND_BLUE,
+      main: INK,
     },
   },
   components: {
     MuiCssBaseline: {
       styleOverrides: `
+        @font-face {
+          font-family: Onest;
+          font-weight: 100 900;
+          src: url(${onest}) format('woff2');
+        }
         address {
           font-style: normal;
+        }
+        .select-media {
+          color: ${INK};
+          font-weight: 600;
         }
         fieldset {
           border: none;
@@ -110,6 +128,19 @@ const THEME = createTheme(BASE_THEME, {
     MuiDialog: {
       defaultProps: {
         fullWidth: true,
+      },
+      styleOverrides: {
+        paper: {
+          borderRadius: 20,
+        },
+      },
+    },
+    MuiPopover: {
+      styleOverrides: {
+        paper: {
+          border: `1px solid ${BORDER}`,
+          borderRadius: 14,
+        },
       },
     },
     MuiDialogContent: {
@@ -199,7 +230,7 @@ const THEME = createTheme(BASE_THEME, {
     MuiDrawer: {
       defaultProps: {
         PaperProps: {
-          elevation: 2,
+          elevation: 0,
         },
       },
     },
@@ -235,7 +266,7 @@ const THEME = createTheme(BASE_THEME, {
           width: 16,
           cursor: 'col-resize',
           '&:hover, &.Mui-active, &.Mui-focusVisible': {
-            boxShadow: `0 0 0 4px ${alpha(BRAND_BLUE, 0.2)}`,
+            boxShadow: `0 0 0 4px ${alpha(INK, 0.2)}`,
           },
           '&:before': {
             display: 'none',
@@ -282,6 +313,18 @@ const THEME = createTheme(BASE_THEME, {
         disableElevation: true,
       },
       styleOverrides: {
+        root: {
+          borderRadius: 999,
+        },
+        containedPrimary: {
+          backgroundColor: ACTION,
+          border: `1px solid ${ACTION_EDGE}`,
+          fontWeight: 600,
+          color: INK,
+          '&:hover, &:active, &:focus': {
+            backgroundColor: ACTION_HOVER,
+          },
+        },
         textPrimary: {
           color: BASE_THEME.palette.text.primary,
         },
@@ -289,7 +332,7 @@ const THEME = createTheme(BASE_THEME, {
           color: BASE_THEME.palette.text.secondary,
         },
         outlinedPrimary: {
-          borderColor: BASE_THEME.palette.grey[300],
+          borderColor: FIELD_BORDER,
           color: BASE_THEME.palette.text.primary,
           '&:hover, &:active, &:focus': {
             borderColor: BASE_THEME.palette.grey[500],
@@ -313,12 +356,35 @@ const THEME = createTheme(BASE_THEME, {
         root: {
           paddingLeft: BASE_THEME.spacing(1.5),
           paddingRight: BASE_THEME.spacing(1.5),
+          borderRadius: 10,
+          borderColor: FIELD_BORDER,
+          color: BODY_TEXT,
+          '&.Mui-selected': {
+            backgroundColor: TRAY,
+            color: INK,
+          },
+        },
+      },
+    },
+    MuiSwitch: {
+      styleOverrides: {
+        switchBase: {
+          '&.Mui-checked': {
+            color: '#FFF',
+          },
+          '&.Mui-checked + .MuiSwitch-track': {
+            backgroundColor: BRAND_GREEN,
+            opacity: 1,
+          },
         },
       },
     },
     MuiInputBase: {
       styleOverrides: {
         root: {
+          '&.MuiOutlinedInput-root': {
+            borderRadius: 10,
+          },
           '&:not(.Mui-disabled, .Mui-error):before': {
             borderBottom: `1px solid ${BASE_THEME.palette.grey[400]}`,
           },
@@ -330,7 +396,7 @@ const THEME = createTheme(BASE_THEME, {
           },
           '&.MuiOutlinedInput-root:not(.Mui-error)': {
             '& fieldset': {
-              borderColor: BASE_THEME.palette.grey[300],
+              borderColor: FIELD_BORDER,
               transition: 'border-color 0.2s',
             },
           },
@@ -387,7 +453,7 @@ const THEME = createTheme(BASE_THEME, {
           },
           '&.MuiInputLabel-standard': {
             transform: 'translate(0, -4px) scale(0.85)',
-            color: '#4F4F4F',
+            color: '#6A6C72',
           },
           '&.MuiInputLabel-outlined': {
             transform: 'translate(15px, -8px) scale(0.85)',
@@ -418,8 +484,10 @@ const THEME = createTheme(BASE_THEME, {
           lineHeight: 1.5,
           fontWeight: BASE_THEME.typography.fontWeightMedium,
           transition: 'color 0.2s',
+          color: BODY_TEXT,
           '&.Mui-selected': {
             color: BASE_THEME.palette.text.primary,
+            fontWeight: 600,
           },
           '&:hover': {
             color: BASE_THEME.palette.text.primary,
@@ -463,29 +531,29 @@ const THEME = createTheme(BASE_THEME, {
       fontFamily: BASE_THEME.typography.fontFamily,
       fontSize: BASE_THEME.typography.pxToRem(24),
       lineHeight: 1.5,
-      letterSpacing: '-0.01em',
-      fontWeight: BASE_THEME.typography.fontWeightMedium,
+      letterSpacing: '-0.02em',
+      fontWeight: 650,
     },
     h4: {
       fontFamily: BASE_THEME.typography.fontFamily,
       fontSize: BASE_THEME.typography.pxToRem(20),
       lineHeight: 1.5,
-      letterSpacing: '-0.01em',
-      fontWeight: BASE_THEME.typography.fontWeightMedium,
+      letterSpacing: '-0.02em',
+      fontWeight: 650,
     },
     h5: {
       fontFamily: BASE_THEME.typography.fontFamily,
       fontSize: BASE_THEME.typography.pxToRem(18),
       lineHeight: 1.5,
-      letterSpacing: '-0.01em',
-      fontWeight: BASE_THEME.typography.fontWeightMedium,
+      letterSpacing: '-0.02em',
+      fontWeight: 650,
     },
     h6: {
       fontFamily: BASE_THEME.typography.fontFamily,
       fontSize: BASE_THEME.typography.pxToRem(16),
       lineHeight: 1.5,
-      letterSpacing: '-0.005em',
-      fontWeight: BASE_THEME.typography.fontWeightMedium,
+      letterSpacing: '-0.02em',
+      fontWeight: 650,
     },
     body1: {
       fontSize: BASE_THEME.typography.pxToRem(14),
@@ -494,8 +562,10 @@ const THEME = createTheme(BASE_THEME, {
       fontSize: BASE_THEME.typography.pxToRem(12),
     },
     overline: {
-      fontWeight: BASE_THEME.typography.fontWeightMedium,
-      letterSpacing: '0.05em',
+      fontSize: BASE_THEME.typography.pxToRem(14),
+      fontWeight: 600,
+      letterSpacing: 0,
+      textTransform: 'none',
     },
     button: {
       textTransform: 'none',

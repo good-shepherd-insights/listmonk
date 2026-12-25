@@ -11,7 +11,7 @@
 		</div>
 		<div class="col-8 hstack justify-end buttons">
 			{{- if $.ConfigJS.PublicSubscription.Enabled }}
-				<a href="{{ $.ConfigJS.RootURL }}/subscription/form" target="_blank" rel="noopener noreferrer" class="button small" data-testid="url" title="{{ $.ConfigJS.RootURL }}/subscription/form">
+				<a href="{{ $.ConfigJS.RootURL }}/subscription/form" target="_blank" rel="noopener noreferrer" class="button outline" data-testid="url" title="{{ $.ConfigJS.RootURL }}/subscription/form">
 					{{ Icon "arrow-up-right" }} {{ .L.T "forms.publicSubPage" }}
 				</a>
 			{{- end }}
@@ -24,7 +24,7 @@
 		{{- else }}
 			<div class="row">
 				<div class="col-4">
-					<fieldset class="group mt-0">
+					<fieldset class="card">
 						<legend>{{ .L.T "globals.terms.lists" }}</legend>
 						<p class="text-light">{{ .L.T "forms.selectHelp" }}</p>
 
@@ -37,7 +37,7 @@
 						</ul>
 					</fieldset>
 
-					<fieldset class="group">
+					<fieldset class="card">
 						<legend>{{ .L.T "globals.fields.redirectURL" }}</legend>
 						<p class="text-light">{{ .L.T "forms.redirectURLHelp" }}</p>
 						{{- if $.ConfigJS.PublicSubscription.RedirectURLs }}

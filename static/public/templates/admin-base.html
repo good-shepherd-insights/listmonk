@@ -26,6 +26,7 @@
 
 	<link href="{{ URI "/admin/static/oat.min.css" }}?v={{ .AssetVersion }}" rel="stylesheet" type="text/css" />
 	<link href="{{ URI "/admin/static/style.css" }}?v={{ .AssetVersion }}" rel="stylesheet" type="text/css" />
+	<link href="{{ URI "/admin/static/courier.css" }}?v={{ .AssetVersion }}" rel="stylesheet" type="text/css" />
 	<link href="/public/custom.css?v={{ .CustomAssetVersion }}" rel="stylesheet" type="text/css">
 	<script src="/public/custom.js?v={{ .CustomAssetVersion }}" async defer></script>
 
@@ -36,30 +37,32 @@
 	{{ end }}
 </head>
 <body class="admin-public">
-	<div class="public-container">
-		<header class="mb-6">
-			<div class="auth-logo">
-				<a href="{{ if .EnablePublicSubPage }}{{ .RootURL}}/subscription/form{{ end }}">
-				{{ if ne .LogoURL "" }}
-					<img src="{{ .LogoURL }}" alt="{{ .Data.Title }}" />
-				{{ else }}
-					<img src="/public/static/logo.svg?v={{ .AssetVersion }}" alt="{{ .Data.Title }}" />
-				{{ end }}
-				</a>
-			</div>
-		</header>
-	<div class="card">
+	<main class="auth">
+		<div class="auth-form">
+			<a class="auth-logo" href="{{ if .EnablePublicSubPage }}{{ .RootURL}}/subscription/form{{ end }}" aria-label="Courier">{{ template "wordmark" }}</a>
+			<div class="auth-body">
 {{ end }}
 
 {{ define "admin-public-footer" }}
-	</div>
-	
-	<footer class="align-center text-light mt-6">
-		<small>
-		{{ L.T "public.poweredBy" }} <a target="_blank" rel="noreferrer" href="https://listmonk.app">listmonk</a>
-		</small>
-	</footer>
-	</div>
+			</div>
+			<footer class="auth-foot">{{ template "powered-by" }}</footer>
+		</div>
+		<aside class="auth-side">
+			<div>
+				<h2>Write it, send it and see who opened it.</h2>
+				<ul>
+					<li>Campaigns and newsletters</li>
+					<li>Email templates, by drag and drop or in code</li>
+					<li>Subscribers and lists</li>
+					<li>Opens, clicks and bounces</li>
+				</ul>
+			</div>
+		</aside>
+	</main>
 </body>
 </html>
 {{ end }}
+
+{{ define "powered-by" -}}
+{{ L.T "public.poweredBy" }} Courier, built on <a target="_blank" rel="noreferrer" href="https://listmonk.app">listmonk</a>
+{{- end }}
