@@ -26,7 +26,7 @@ export interface AppProps {
   // Initial configuration to load. Optional.
   data?: TEditorConfiguration,
   // Callback for any change in document. Optional.
-  onChange?: (json: TEditorConfiguration, html: String) => void,
+  onChange?: (json: TEditorConfiguration, html: string) => void,
   // Optional height for the Stack component.
   height?: string,
 }
@@ -48,7 +48,7 @@ export default function App(props: AppProps) {
     subscribeDocument ((document) => {
       props.onChange?.(
         document,
-        renderHtmlWithMeta(document, { rootBlockId: 'root', outlook: Boolean(document.root?.data?.outlook) })
+        renderHtmlWithMeta(document, { rootBlockId: 'root', outlook: document.root?.type === 'EmailLayout' && Boolean(document.root.data.outlook) })
       )
     })
   }

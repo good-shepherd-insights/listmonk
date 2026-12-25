@@ -101,7 +101,7 @@ export default function TuneMenu({ blockId }: Props) {
       } else if (cloned.type === 'ColumnsContainer' && cloned.data.props?.columns) {
         cloned.data.props.columns = cloned.data.props.columns.map((c) => ({
           childrenIds: c.childrenIds?.map(cloneBlock) ?? [],
-        }));
+        })) as typeof cloned.data.props.columns;
       }
 
       clones[newId] = cloned;
