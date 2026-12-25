@@ -8,10 +8,13 @@ import EditorBlock from '../../documents/editor/EditorBlock';
 import {
   setSelectedScreenSize,
   useDocument,
+  useInspectorDrawerOpen,
   useSelectedMainTab,
   useSelectedScreenSize,
 } from '../../documents/editor/EditorContext';
+import { INSPECTOR_DRAWER_HEIGHT } from '../InspectorDrawer';
 import ToggleInspectorPanelButton from '../InspectorDrawer/ToggleInspectorPanelButton';
+import { useInspectorBelow } from '../InspectorDrawer/useInspectorBelow';
 
 import DownloadJson from './DownloadJson';
 import HtmlPanel from './HtmlPanel';
@@ -23,11 +26,14 @@ export default function TemplatePanel() {
   const document = useDocument();
   const selectedMainTab = useSelectedMainTab();
   const selectedScreenSize = useSelectedScreenSize();
+  const inspectorBelow = useInspectorBelow();
+  const inspectorDrawerOpen = useInspectorDrawerOpen();
+  const panelHeight = inspectorBelow && inspectorDrawerOpen ? 100 - INSPECTOR_DRAWER_HEIGHT : 100;
 
   let mainBoxSx: SxProps = {
     height: '100%',
   };
-  if (selectedScreenSize === 'mobile') {
+  if (selectedScreenSize === 'mobile' && !inspectorBelow) {
     mainBoxSx = {
       ...mainBoxSx,
       margin: '32px auto',
@@ -85,14 +91,14 @@ export default function TemplatePanel() {
         justifyContent="space-between"
         alignItems="center"
       >
-        <Stack px={2} direction="row" gap={2} width="100%" justifyContent="space-between" alignItems="center">
+        <Stack px={{ xs: 0, sm: 2 }} direction="row" gap={{ xs: 0, sm: 2 }} width="100%" justifyContent="space-between" alignItems="center">
           <Stack direction="row" spacing={2}>
             <MainTabsGroup />
           </Stack>
-          <Stack direction="row" spacing={2}>
+          <Stack direction="row" spacing={{ xs: 0, sm: 2 }}>
             <DownloadJson />
             <ImportJson />
-            <ToggleButtonGroup value={selectedScreenSize} exclusive size="small" onChange={handleScreenSizeChange}>
+            <ToggleButtonGroup value={selectedScreenSize} exclusive size="small" onChange={handleScreenSizeChange} sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
               <ToggleButton value="desktop">
                 <Tooltip title="Desktop view">
                   <MonitorOutlined fontSize="small" />
@@ -108,7 +114,7 @@ export default function TemplatePanel() {
         </Stack>
         <ToggleInspectorPanelButton />
       </Stack>
-      <Box sx={{ height: 'calc(100vh - 49px)', overflow: 'auto', minWidth: 370 }}>{renderMainPanel()}</Box>
+      <Box sx={{ height: `calc(${panelHeight}vh - 49px)`, overflow: 'auto', minWidth: { sm: 370 } }}>{renderMainPanel()}</Box>
     </>
   );
 }

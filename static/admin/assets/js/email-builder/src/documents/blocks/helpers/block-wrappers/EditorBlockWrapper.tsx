@@ -1,7 +1,8 @@
-import React, { CSSProperties, useState } from 'react';
+import React, { CSSProperties, useEffect, useRef, useState } from 'react';
 
 import { Box } from '@mui/material';
 
+import { useInspectorBelow } from '../../../../App/InspectorDrawer/useInspectorBelow';
 import { useCurrentBlockId } from '../../../editor/EditorBlock';
 import { setSelectedBlockId, useSelectedBlockId } from '../../../editor/EditorContext';
 
@@ -15,16 +16,26 @@ export default function EditorBlockWrapper({ children }: TEditorBlockWrapperProp
   const selectedBlockId = useSelectedBlockId();
   const [mouseInside, setMouseInside] = useState(false);
   const blockId = useCurrentBlockId();
+  const inspectorBelow = useInspectorBelow();
+  const ref = useRef<HTMLDivElement>(null);
+  const selected = selectedBlockId === blockId;
+
+  // The panel that opens below shrinks the e-mail area, so keep the tapped block in view.
+  useEffect(() => {
+    if (selected && inspectorBelow) {
+      ref.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [selected, inspectorBelow]);
 
   let outline: CSSProperties['outline'];
-  if (selectedBlockId === blockId) {
+  if (selected) {
     outline = '2px solid rgba(22,23,27, 1)';
   } else if (mouseInside) {
     outline = '2px solid rgba(22,23,27, 0.3)';
   }
 
   const renderMenu = () => {
-    if (selectedBlockId !== blockId) {
+    if (!selected) {
       return null;
     }
     return <TuneMenu blockId={blockId} />;
@@ -32,6 +43,7 @@ export default function EditorBlockWrapper({ children }: TEditorBlockWrapperProp
 
   return (
     <Box
+      ref={ref}
       sx={{
         position: 'relative',
         maxWidth: '100%',

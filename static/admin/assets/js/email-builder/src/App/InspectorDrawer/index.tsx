@@ -8,12 +8,17 @@ import { setSidebarTab, useInspectorDrawerOpen, useSelectedSidebarTab } from '..
 
 import ConfigurationPanel from './ConfigurationPanel';
 import StylesPanel from './StylesPanel';
+import { useInspectorBelow } from './useInspectorBelow';
 
 export const INSPECTOR_DRAWER_WIDTH = 320;
+// Share of the editor's height the panel takes when it opens from the bottom, in %.
+export const INSPECTOR_DRAWER_HEIGHT = 45;
 
 export default function InspectorDrawer() {
   const selectedSidebarTab = useSelectedSidebarTab();
   const inspectorDrawerOpen = useInspectorDrawerOpen();
+  const below = useInspectorBelow();
+  const width = below ? '100%' : INSPECTOR_DRAWER_WIDTH;
 
   const renderCurrentSidebarPanel = () => {
     switch (selectedSidebarTab) {
@@ -27,21 +32,21 @@ export default function InspectorDrawer() {
   return (
     <Drawer
       variant="persistent"
-      anchor="right"
+      anchor={below ? 'bottom' : 'right'}
       className="sidebar"
       open={inspectorDrawerOpen}
       sx={{
-        width: inspectorDrawerOpen ? INSPECTOR_DRAWER_WIDTH : 0,
+        width: inspectorDrawerOpen ? width : 0,
       }}
       // Make the drawer relative to the wrapper instead of body.
-      PaperProps={{ style: { position: 'absolute', zIndex: 0 } }}
+      PaperProps={{ style: { position: 'absolute', zIndex: 0, height: below ? `${INSPECTOR_DRAWER_HEIGHT}%` : '100%' } }}
       ModalProps={{
         container: document.querySelector('.email-builder-container'),
         style: { position: 'absolute', zIndex: 0 },
       }}
     >
       <Box sx={{
-        width: INSPECTOR_DRAWER_WIDTH, height: 49, borderBottom: 1, borderColor: 'divider',
+        width, height: 49, borderBottom: 1, borderColor: 'divider',
       }}
       >
         <Box px={2}>
@@ -51,7 +56,7 @@ export default function InspectorDrawer() {
           </Tabs>
         </Box>
       </Box>
-      <Box sx={{ width: INSPECTOR_DRAWER_WIDTH, height: 'calc(100% - 49px)', overflow: 'auto' }}>
+      <Box sx={{ width, height: 'calc(100% - 49px)', overflow: 'auto' }}>
         {renderCurrentSidebarPanel()}
       </Box>
     </Drawer>

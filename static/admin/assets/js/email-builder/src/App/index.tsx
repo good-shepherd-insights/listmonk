@@ -5,6 +5,7 @@ import { TEditorConfiguration } from '../documents/editor/core';
 import { setDocument, subscribeDocument, useInspectorDrawerOpen, useSamplesDrawerOpen } from '../documents/editor/EditorContext';
 import { renderHtmlWithMeta } from '../utils';
 import InspectorDrawer, { INSPECTOR_DRAWER_WIDTH } from './InspectorDrawer';
+import { useInspectorBelow } from './InspectorDrawer/useInspectorBelow';
 import TemplatePanel from './TemplatePanel';
 
 export const DEFAULT_SOURCE: TEditorConfiguration = {
@@ -34,6 +35,7 @@ export interface AppProps {
 export default function App(props: AppProps) {
   const inspectorDrawerOpen = useInspectorDrawerOpen();
   const samplesDrawerOpen = useSamplesDrawerOpen();
+  const inspectorBelow = useInspectorBelow();
 
   const marginLeftTransition = useDrawerTransition('margin-left', samplesDrawerOpen);
   const marginRightTransition = useDrawerTransition('margin-right', inspectorDrawerOpen);
@@ -59,7 +61,7 @@ export default function App(props: AppProps) {
 
       <Stack
         sx={{
-          marginRight: inspectorDrawerOpen ? `${INSPECTOR_DRAWER_WIDTH}px` : 0,
+          marginRight: inspectorDrawerOpen && !inspectorBelow ? `${INSPECTOR_DRAWER_WIDTH}px` : 0,
           transition: [marginLeftTransition, marginRightTransition].join(', '),
           height: props.height ? props.height : 'auto',
         }}

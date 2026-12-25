@@ -33,7 +33,7 @@ class VisualEditor extends HTMLElement {
     this._ready = false;
     window.addEventListener('message', this._onMessage, false);
     iframe.srcdoc = `<!DOCTYPE html><html><head><style>
-        body { margin: 0; padding: 0; }
+        body { margin: 0; padding: 0; overflow: hidden; }
         #visual-editor-container { width: 100%; height: 100%; }
       </style></head><body><div id="visual-editor-container"></div>
       <script src="${script}"></script>
